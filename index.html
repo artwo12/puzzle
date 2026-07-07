@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>자음모음 단어퍼즐</title>
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div id="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<div id="viewport">
+  <!-- 전 화면 상단 고정 DA 배너 (운영: wrapper가 TOP_RESERVED로 노출 / 미리보기: placeholder) -->
+  <div id="da-banner"><span>DA 배너 영역 · 320×100 (운영 시 상단 고정 노출)</span></div>
+
+  <div id="app">
+    <!-- 인트로 -->
+    <section id="screen-intro" class="screen active">
+      <div class="topbar">
+        <span class="period-chip" id="period-chip">7/1~7/31</span>
+      </div>
+
+      <div class="intro-body">
+        <span class="chip-title">단어퍼즐</span>
+        <h1 class="title-main title-font">자음모음</h1>
+        <p class="title-sub">빠르게 한글 단어 맞추고<br>포인트 받기</p>
+        <div class="hero-stage" id="hero"></div>
+      </div>
+
+      <div class="cta-intro">
+        <button id="start-btn" class="btn btn-primary" type="button" disabled>확인 중</button>
+      </div>
+
+      <div class="footer">
+        <div class="footer-h">유의사항</div>
+        <div class="footer-list" id="notice-list"></div>
+      </div>
+    </section>
+
+    <!-- 플레이 -->
+    <section id="screen-play" class="screen">
+      <div class="play-body">
+        <div class="play-head">
+          <div class="play-emph" id="play-emph">단어를 맞혀보세요</div>
+          <div class="play-stars" id="play-stars"></div>
+        </div>
+        <div class="playtime">
+          <span class="pt-label">플레이 시간</span>
+          <span class="pt-val" id="playtime-val">00:00</span>
+        </div>
+        <div class="board-wrap"><div class="board" id="board"></div></div>
+
+        <div class="extra-bar" id="extra-bar">
+          <p>시도를 모두 썼어요. 광고 보고 1번 더 도전할까요?</p>
+          <div class="row">
+            <button class="mini-btn mini-ghost" id="extra-give" type="button">포기하기</button>
+            <button class="mini-btn mini-primary" id="extra-ad" type="button">광고 보고 이어하기</button>
+          </div>
+        </div>
+
+        <div class="keyboard" id="keyboard"></div>
+        <button class="giveup-btn" id="giveup-btn" type="button">포기하기</button>
+      </div>
+    </section>
+
+    <!-- 결과 -->
+    <section id="screen-result" class="screen">
+      <div class="result-body">
+        <div class="result-title" id="result-title">정답!</div>
+        <div class="answer-big">
+          <div class="answer-word title-font" id="answer-val">사과</div>
+          <div class="answer-def" id="answer-def"></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><div class="k">걸린 시간</div><div class="v" id="stat-time">01:12</div></div>
+          <div class="stat"><div class="k">시도 횟수</div><div class="v" id="stat-tries">3회</div></div>
+        </div>
+        <div class="point-line" id="point-line">
+          <span class="point-tease">포인트 당첨의 기회가 있어요!</span>
+        </div>
+        <div class="no-point-msg" id="no-point-msg"></div>
+      </div>
+      <div class="cta-end">
+        <button class="btn btn-primary" id="claim-btn" type="button">랜덤 포인트 받기</button>
+        <button class="btn btn-secondary" id="next-btn" type="button">다음 문제</button>
+        <button class="btn-text" id="home-btn" type="button">처음으로</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- 게임 설명 팝업 (일 최초 1회) -->
+<div class="overlay" id="rule-overlay">
+  <div class="rule-popup">
+    <div class="rule-block">
+      <div class="tiles"><span class="rt green">ㄱ</span></div>
+      <div class="desc">초록 — 자리와 자모가 모두 정확해요</div>
+    </div>
+    <div class="rule-block">
+      <div class="tiles"><span class="rt yellow">ㅏ</span></div>
+      <div class="desc">노랑 — 단어에 있지만 자리가 달라요</div>
+    </div>
+    <div class="rule-block">
+      <div class="tiles"><span class="rt absent">ㅈ</span></div>
+      <div class="desc">회색 — 단어에 없는 자모예요</div>
+    </div>
+    <button class="btn btn-primary" id="rule-start" type="button" style="width:100%;margin-top:6px;">시작하기</button>
+  </div>
+</div>
+
+<!-- 포기 확인 팝업 -->
+<div class="overlay" id="giveup-overlay">
+  <div class="confirm-popup">
+    <p class="confirm-title">이번 단어를 포기할까요?</p>
+    <p class="confirm-sub">정답이 공개되고 이 판은 종료돼요</p>
+    <div class="confirm-row">
+      <button class="confirm-ghost" id="giveup-cancel" type="button">계속 풀기</button>
+      <button class="confirm-primary" id="giveup-ok" type="button">포기하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 광고 인터스티셜 (미리보기 시뮬레이션) -->
+<div class="ad-sim" id="ad-sim">
+  <div class="adlbl">광고</div>
+  <div class="adbox">Interstitial Ad</div>
+  <div class="adclose" id="ad-close">잠시 후 닫힙니다…</div>
+</div>
+
+<!-- 코인 당첨 애니메이션 -->
+<div class="coin-overlay" id="coin-overlay">
+  <div class="coin-card">
+    <div class="coin-stage" id="coin-stage">
+      <img class="coin-svg" id="coin-img" src="./assets/images/coin.png" alt="포인트 코인" />
+    </div>
+    <p class="coin-title">축하해요! <b id="coin-amt">1</b>P를 받았어요</p>
+    <div class="coin-cta">
+      <button class="coin-confirm" id="coin-ok" type="button">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- 필수: __OGOGBridgeMockConfig + approved mock script. 삭제 금지 (누락 시 release review FAIL) -->
+<script>
+  window.__OGOGBridgeMockConfig = {
+    bridgeVersion: "1.0.0",
+    allowFunctions: [
+      "login.check","login.request",
+      "storage.getItem","storage.setItem","storage.removeItem",
+      "navigation.openUrl",
+      "participation.getState","participation.getExtraChance",
+      "execution.report","execution.close",
+      "reward.claim","reward.getPointStatus",
+      "share.requestKakao","share.complete",
+      "events.subscribe",
+      "ad.getStatus","ad.show","ad.complete",
+      "ui.toast","ui.messageBox",
+      "log.track","log.flush"
+    ],
+    storage: { namespace: "jamo-wordpuzzle", persistKey: "JAMO_WORDPUZZLE_PRESET" },
+    profile: { isLogin: false, channel: "WEB", baseRemainingCount: 999, extraRemainingCount: 0, playable: true },
+    adExtra: {
+      schemaVersion: "1.0",
+      placements: [
+        { placementId: "play-top-reserved-banner", placementType: "BANNER", mountMode: "TOP_RESERVED", width: 320, height: 100, horizontalAlign: "CENTER", web: { provider: "GOOGLE", adUnitId: "jamo-top-reserved-slot" } },
+        { placementId: "round-end-interstitial", placementType: "INTERSTITIAL", app: { enabled: true, provider: "IRONSOURCE", inventoryId: "jamo-roundend-inventory", unitType: "IS_I" }, web: { provider: "GOOGLE", adUnitId: "/6355419/Travel/Europe" } },
+        { placementId: "extra-chance-interstitial", placementType: "INTERSTITIAL", app: { enabled: true, provider: "IRONSOURCE", inventoryId: "jamo-extra-inventory", unitType: "IS_I" }, web: { provider: "GOOGLE", adUnitId: "/6355419/Travel/Europe" } }
+      ]
+    },
+    flowPolicy: {
+      schemaVersion: "1.0",
+      flows: [
+        { flowId: "play-point", actionType: "COMPLETE", benefits: [{ benefitId: "play-point" }] },
+        { flowId: "ad-extra-play", actionType: "AD_COMPLETE", actionConfig: { adPlacementIds: ["extra-chance-interstitial"] }, benefits: [{ benefitId: "ad-extra-play" }] }
+      ]
+    },
+    benefitPolicies: [
+      { benefitId: "play-point", benefitType: "POINT", conditionType: "ALWAYS", conditionJson: {}, benefitTitle: "정답 포인트", benefitConfigJson: { rewardType: "webapp_game_save", amount: 3, popupRequiredYn: "N", claimRequiredYn: "Y" } },
+      { benefitId: "ad-extra-play", benefitType: "EXTRA_PLAY", conditionType: "ALWAYS", conditionJson: {}, benefitTitle: "광고 시청 추가 기회", benefitConfigJson: { count: 1 } }
+    ]
+  };
+</script>
+<script src="https://dev.ogog.kr/resources/js/ogogbridge/ogogbridge-1.0.0.mock.js" data-ogog-bridge-mock="true"></script>
+
+<script src="./app.js"></script>
+</body>
+</html>
